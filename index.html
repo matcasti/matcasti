@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matías Castillo-Aguilar</title>
+<meta name="description" content="Matías Castillo-Aguilar, kinesiólogo e investigador en neurociencia autonómica cardíaca. Investigación, publicaciones, divulgación y cursos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121314);--ink:light-dark(#151515,#ececea);--mute:light-dark(#5c5c5c,#a2a2a0);
+--rule:light-dark(#d9d9d6,#34363a);--soft:light-dark(#f4f4f2,#1b1c1f);--red:light-dark(#b3122e,#ff5d72);--link:light-dark(#1d3f8f,#9db6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "STIX Two Text","Latin Modern Roman","Times New Roman",serif;overflow-x:clip;font-variant-numeric:oldstyle-nums proportional-nums}
+:root[data-l=es] [lang=en]:not(html),:root[data-l=en] [lang=es]:not(html){display:none}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.w{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+header.top .w{display:flex;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;font-size:17px}
+nav.links{display:flex;gap:18px;flex:1;overflow-x:auto;scrollbar-width:none;font-size:15px}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{color:var(--mute);text-decoration:none;white-space:nowrap;padding:14px 0}
+nav.links a:hover{color:var(--ink)}
+button.lang{font:inherit;font-size:15px;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;white-space:nowrap}
+button.lang:hover{border-color:var(--ink)}
+@media(max-width:700px){.brand{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,7vw,84px) 0 0}
+.hero h1{font-weight:500;font-size:clamp(40px,7.4vw,84px);line-height:1.02;letter-spacing:-.015em;margin:0 0 18px}
+.hero p.role{font-size:clamp(18px,2.2vw,22px);margin:0;max-width:44em;color:var(--ink)}
+.hero p.place{margin:6px 0 0;color:var(--mute);font-style:italic}
+figure.trace{margin:clamp(28px,5vw,48px) 0 0;position:relative}
+figure.trace svg{display:block;width:100%;height:clamp(220px,36vw,380px);overflow:visible;touch-action:pan-y}
+figure.trace .ln{fill:none;stroke:var(--red);stroke-width:1.4;stroke-linejoin:round}
+figure.trace .ax{stroke:var(--rule);stroke-width:1}
+figure.trace .ph{fill:var(--soft)}
+figure.trace text{font-family:inherit;font-size:13px;fill:var(--mute)}
+figure.trace text.pl{font-style:italic;font-size:15px;fill:var(--ink)}
+figure.trace .cur{stroke:var(--ink);stroke-width:1;opacity:0}
+figure.trace .dot{fill:var(--red);opacity:0}
+figure.trace .read{font-size:14px;fill:var(--ink);opacity:0}
+figcaption{font-size:15px;color:var(--mute);margin-top:12px;max-width:62em;line-height:1.5}
+figcaption b{color:var(--ink);font-weight:600}
+.eq{font-style:italic;white-space:nowrap}
+
+/* abstract */
+.abstract{max-width:720px;margin:clamp(40px,6vw,64px) auto 0;text-align:center}
+.abstract h2{font-size:16px;font-weight:600;margin:0 0 8px}
+.abstract p{text-align:justify;hyphens:auto;margin:0 0 14px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:16px;background:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{text-decoration:none;opacity:.86}
+
+/* sections */
+section.s{padding:clamp(56px,8vw,96px) 0 0}
+section.s h2{font-weight:500;font-size:clamp(30px,4.2vw,44px);line-height:1.08;margin:0 0 6px;display:flex;gap:.6em;align-items:baseline}
+section.s h2 .n{font-weight:400;color:var(--mute);font-size:.8em}
+p.lead{font-size:clamp(18px,2vw,20px);max-width:40em;margin:8px 0 28px;color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.item h3{font-size:20px;font-weight:600;margin:0 0 6px;line-height:1.25}
+.item p{margin:0 0 8px;max-width:38em}
+.item .meta{font-size:15px;color:var(--mute)}
+.item{border-top:1px solid var(--rule);padding-top:16px}
+.tag{display:inline-block;font-size:14px;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:1px 10px;margin-right:6px}
+
+/* publications */
+.ptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 20px}
+.ptools input[type=search]{font:inherit;font-size:16px;padding:9px 14px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 260px;max-width:420px}
+.ptools label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.ptools input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
+.ptools .cnt{color:var(--mute);font-size:15px;margin-left:auto}
+.yr{font-size:22px;font-weight:600;margin:26px 0 6px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+ol.bib{list-style:none;margin:0;padding:0}
+ol.bib li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px;padding:9px 0;font-size:16px;line-height:1.5}
+ol.bib .k{color:var(--mute)}
+ol.bib .t{font-weight:500}
+ol.bib .j{font-style:italic}
+ol.bib .me{font-weight:700}
+ol.bib .doi{overflow-wrap:anywhere;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:60em}
+.empty{color:var(--mute);font-style:italic;padding:12px 0}
+
+/* drift & diffusion band */
+.band{background:var(--ink);color:var(--bg);margin-top:clamp(56px,8vw,96px);padding:clamp(48px,7vw,80px) 0}
+.band a{color:var(--bg)}
+.band h2{font-weight:500;font-size:clamp(30px,4.2vw,44px);line-height:1.08;margin:0 0 10px;display:flex;gap:.6em;align-items:baseline}
+.band h2 .n{opacity:.6;font-size:.8em;font-weight:400}
+.band .sde{font-size:clamp(22px,3.4vw,36px);font-style:italic;margin:18px 0 22px;letter-spacing:.01em}
+.band .sde .d{color:light-dark(#ff8a99,#b3122e);font-style:normal}
+.band .cols .item{border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
+.band .meta{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.band .btn{border-color:var(--bg);color:var(--bg)}
+.band .btn.solid{background:var(--bg);color:var(--ink)}
+
+/* outreach */
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.chan a,.chan div{display:block;border:1px solid var(--rule);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:44px}
+.chan a:hover{border-color:var(--ink)}
+.chan b{display:block;font-weight:600;font-size:18px}
+.chan span{color:var(--mute);font-size:15px}
+.chan .soon{border-style:dashed}
+
+/* course */
+.course{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);border:1px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,40px)}
+@media(max-width:820px){.course{grid-template-columns:minmax(0,1fr)}}
+.course h3{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:500;margin:0 0 12px}
+.course p{margin:0 0 14px;max-width:38em}
+ol.weeks{list-style:none;margin:18px 0 0;padding:0;counter-reset:w}
+ol.weeks li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--rule);font-size:16px}
+ol.weeks .wk{color:var(--red);font-weight:600}
+ol.weeks .dt{display:block;color:var(--mute);font-size:14px}
+dl.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px}
+dl.facts dt{color:var(--mute)}
+dl.facts dd{margin:0}
+.price{font-size:clamp(40px,5vw,56px);line-height:1;margin:6px 0 4px;font-weight:500}
+.price small{font-size:18px;color:var(--mute);font-weight:400}
+.side .btn{width:100%;margin-top:18px}
+.side .fine{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* contact & footer */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 40px;font-size:17px}
+.contact dt{color:var(--mute);font-size:15px}
+.contact dd{margin:2px 0 0;overflow-wrap:anywhere}
+footer{margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="w">
+  <a class="brand" href="#inicio">M. Castillo-Aguilar</a>
+  <nav class="links" aria-label="Secciones">
+   <a href="#investigacion"><span lang="es">Investigación</span><span lang="en">Research</span></a>
+   <a href="#publicaciones"><span lang="es">Publicaciones</span><span lang="en">Publications</span></a>
+   <a href="#drift">Drift &amp; Diffusion</a>
+   <a href="#divulgacion"><span lang="es">Divulgación</span><span lang="en">Outreach</span></a>
+   <a href="#cursos"><span lang="es">Cursos</span><span lang="en">Courses</span></a>
+   <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Switch language"><span lang="es">English</span><span lang="en">Español</span></button>
+ </div>
+</header>
+
+<main id="inicio">
+<div class="w hero">
+ <h1>Matías Castillo&#8209;Aguilar</h1>
+ <p class="role"><span lang="es">Kinesiólogo e investigador en neurociencia autonómica cardíaca. Modelo cómo el sistema nervioso conduce al corazón, latido a latido.</span><span lang="en">Physiotherapist and researcher in cardiac autonomic neuroscience. I model how the nervous system drives the heart, beat by beat.</span></p>
+ <p class="place"><span lang="es">Escuela de Medicina, Universidad de Magallanes, Punta Arenas, Chile</span><span lang="en">School of Medicine, Universidad de Magallanes, Punta Arenas, Chile</span></p>
+
+ <figure class="trace">
+  <svg id="trace" role="img" aria-labelledby="figcap"></svg>
+  <figcaption id="figcap"><b><span lang="es">Figura 1.</span><span lang="en">Figure 1.</span></b>
+   <span lang="es">Intervalos RR simulados durante reposo, ejercicio y recuperación. Cada punto es el tiempo entre dos latidos: cuando el freno vagal se suelta y el impulso simpático sube, el intervalo se acorta y su oscilación respiratoria casi desaparece. Pasa el cursor o el dedo sobre la curva.</span>
+   <span lang="en">Simulated RR intervals during rest, exercise and recovery. Each point is the time between two beats: as the vagal brake releases and sympathetic drive rises, the interval shortens and its respiratory oscillation nearly vanishes. Hover or drag across the trace.</span>
+   <span class="eq">dRR<sub>t</sub> = θ(μ(t) − RR<sub>t</sub>)dt + σ(t)dW<sub>t</sub></span></figcaption>
+ </figure>
+
+ <div class="abstract">
+  <h2><span lang="es">Resumen</span><span lang="en">Abstract</span></h2>
+  <p lang="es">Estudio el corazón como un sistema estocástico. Con series de intervalos RR registradas en personas mayores durante protocolos de reposo, ejercicio y recuperación, construyo modelos de espacio de estados, ecuaciones diferenciales estocásticas y filtros de Kalman para separar la influencia parasimpática y simpática que la variabilidad de la frecuencia cardíaca mezcla. El programa <i>The Autonomous Heart</i> une esa modelación con preguntas clínicas: envejecimiento, sistema inmune, cognición y ejercicio en la Patagonia chilena.</p>
+  <p lang="en">I study the heart as a stochastic system. Using RR interval series recorded in older adults during rest, exercise and recovery protocols, I build state-space models, stochastic differential equations and Kalman filters to separate the parasympathetic and sympathetic influences that heart rate variability blends together. The program <i>The Autonomous Heart</i> joins this modelling with clinical questions: ageing, the immune system, cognition and exercise in Chilean Patagonia.</p>
+  <p lang="es">También escribo <a href="https://driftdiffusion.com">Drift &amp; Diffusion</a>, construyo herramientas abiertas para analizar HRV y enseño metodología de la investigación a profesionales de la salud.</p>
+  <p lang="en">I also write <a href="https://driftdiffusion.com">Drift &amp; Diffusion</a>, build open tools for HRV analysis and teach research methods to health professionals.</p>
+  <div class="cta">
+   <a class="btn solid" href="#publicaciones"><span lang="es">Ver publicaciones</span><span lang="en">See publications</span></a>
+   <a class="btn" href="#cursos"><span lang="es">Taller de HRV, marzo 2027</span><span lang="en">HRV workshop, March 2027</span></a>
+  </div>
+ </div>
+</div>
+
+<section class="s w" id="investigacion">
+ <h2><span class="n">1</span><span lang="es">Investigación</span><span lang="en">Research</span></h2>
+ <p class="lead"><span lang="es">Una sola pregunta atraviesa el programa: qué podemos inferir, con rigor, sobre los impulsos ocultos del sistema nervioso a partir del ritmo del corazón.</span><span lang="en">One question runs through the program: what can we rigorously infer about the nervous system's hidden drives from the rhythm of the heart.</span></p>
+ <div class="cols">
+  <div class="item">
+   <h3>SPARK</h3>
+   <p lang="es">Inferencia informada por la fisiología de la dinámica autonómica latente a partir de intervalos RR: dos impulsos, vagal y simpático, leídos desde el tiempo entre latidos.</p>
+   <p lang="en">Physiology-informed inference of latent cardiac autonomic dynamics from RR intervals: two drives, vagal and sympathetic, read from beat timing.</p>
+   <p class="meta"><span lang="es">Preprint 2026.</span><span lang="en">Preprint 2026.</span> <a href="https://doi.org/10.64898/2026.11.06.764976">doi:10.64898/2026.11.06.764976</a></p>
+  </div>
+  <div class="item">
+   <h3>STATE</h3>
+   <p lang="es">Una teoría de sistemas de las trayectorias y equilibrios cardioautonómicos: cómo describir la respuesta de una persona a un desafío y su vuelta al reposo.</p>
+   <p lang="en">A systems theory of cardiac-autonomic trajectories and equilibria: how to describe a person's response to a challenge and their return to rest.</p>
+   <p class="meta"><span lang="es">Preprint 2026.</span><span lang="en">Preprint 2026.</span> <a href="https://doi.org/10.64898/2026.11.02.763675">doi:10.64898/2026.11.02.763675</a></p>
+  </div>
+  <div class="item">
+   <h3><span lang="es">Interfaz inmuno-autonómica</span><span lang="en">The immune-autonomic interface</span></h3>
+   <p lang="es">El perfil inmune basal, incluidos fenotipos de células B, anticipa cómo responde el control autonómico cardíaco al ejercicio en personas mayores.</p>
+   <p lang="en">Baseline immune profile, including B-cell phenotypes, anticipates how cardiac autonomic control responds to exercise in older adults.</p>
+   <p class="meta"><i>Aging Cell</i> 2026, <i>Frontiers in Neuroscience</i> 2026</p>
+  </div>
+  <div class="item">
+   <h3><span lang="es">Dinámica RR en ejercicio</span><span lang="en">RR dynamics in exercise</span></h3>
+   <p lang="es">Un modelo no lineal para caracterizar la caída y recuperación de los intervalos RR, y la validez de los índices de HRV de corto plazo en personas mayores.</p>
+   <p lang="en">A non-linear model of the fall and recovery of RR intervals, and the validity of short-term HRV indices in older adults.</p>
+   <p class="meta"><i>Scientific Reports</i> 2025, <i>IJERPH</i> 2023</p>
+  </div>
+ </div>
+
+ <h3 style="font-size:22px;font-weight:600;margin:48px 0 4px"><span lang="es">Herramientas abiertas</span><span lang="en">Open tools</span></h3>
+ <p style="margin:0 0 18px;color:var(--mute)"><span lang="es">Software que acompaña la investigación, libre para usar y revisar.</span><span lang="en">Software that comes with the research, free to use and inspect.</span></p>
+ <div class="chan">
+  <a href="https://doi.org/10.32614/cran.package.cardiocurver"><b>CardioCurveR</b><span lang="es">Paquete de R en CRAN: modelación no lineal de la dinámica RR.</span><span lang="en">R package on CRAN: non-linear modelling of RR dynamics.</span></a>
+  <a href="https://github.com/matcasti/CardioTrace"><b>CardioTrace</b><span lang="es">Plataforma en el navegador para registrar y anotar intervalos RR en tiempo real.</span><span lang="en">Browser platform to record and annotate RR intervals in real time.</span></a>
+  <a href="https://github.com/matcasti/HRV-Studio"><b>HRV Studio</b><span lang="es">Análisis de HRV en el navegador, sin instalar nada.</span><span lang="en">HRV analysis in the browser, nothing to install.</span></a>
+  <a href="https://github.com/matcasti/SPARK-app"><b>SPARK app</b><span lang="es">Aplicación del modelo SPARK sobre tus propios registros.</span><span lang="en">The SPARK model applied to your own recordings.</span></a>
+ </div>
+</section>
+
+<section class="s w" id="publicaciones">
+ <h2><span class="n">2</span><span lang="es">Publicaciones</span><span lang="en">Publications</span></h2>
+ <p class="lead"><span lang="es">Artículos revisados por pares y preprints, del más reciente al más antiguo.</span><span lang="en">Peer-reviewed articles and preprints, newest first.</span></p>
+ <div class="ptools">
+  <input type="search" id="q" placeholder="Buscar por título, revista o coautor" aria-label="Buscar publicaciones">
+  <label><input type="checkbox" id="first"> <span lang="es">Solo primer autor</span><span lang="en">First author only</span></label>
+  <label><input type="checkbox" id="pre" checked> <span lang="es">Incluir preprints</span><span lang="en">Include preprints</span></label>
+  <span class="cnt" id="cnt" aria-live="polite"></span>
+ </div>
+ <div id="bib"></div>
+ <p class="note"><span lang="es">Lista armada desde los registros DOI de Crossref. El perfil completo está en</span><span lang="en">Compiled from Crossref DOI records. The full profile is on</span> <a href="https://orcid.org/0000-0001-7291-247X">ORCID 0000-0001-7291-247X</a>.</p>
+</section>
+
+<section class="band" id="drift">
+ <div class="w">
+  <h2><span class="n">3</span>Drift &amp; Diffusion</h2>
+  <p class="lead" style="color:inherit"><span lang="es">Un cuaderno de modelación sobre el cuerpo como sistema estocástico: estadística bayesiana, procesos estocásticos y fisiología como dinámica, con todo el código en R.</span><span lang="en">A modelling notebook about the body as a stochastic system: Bayesian statistics, stochastic processes and physiology as dynamics, with all code in R.</span></p>
+  <p class="sde" aria-label="dX = drift dt + diffusion dW">dX<sub>t</sub> = <span class="d">μ</span>(X<sub>t</sub>,t)dt + <span class="d">σ</span>(X<sub>t</sub>,t)dW<sub>t</sub></p>
+  <div class="cols">
+   <div class="item">
+    <h3><a href="https://driftdiffusion.com/spark.html"><span lang="es">Serie SPARK, el modelo</span><span lang="en">SPARK series, the model</span></a></h3>
+    <p class="meta"><span lang="es">Cinco entradas sobre cómo leer los dos impulsos ocultos del corazón desde el tiempo entre latidos.</span><span lang="en">Five posts on reading the heart's two hidden drives from heartbeat timing.</span></p>
+   </div>
+   <div class="item">
+    <h3><a href="https://driftdiffusion.com/state.html"><span lang="es">Serie STATE, la teoría</span><span lang="en">STATE series, the theory</span></a></h3>
+    <p class="meta"><span lang="es">Cómo describir la respuesta de una persona a un desafío y su recuperación.</span><span lang="en">Describing a person's response to a challenge and their recovery.</span></p>
+   </div>
+   <div class="item">
+    <h3><a href="https://driftdiffusion.com/index.html"><span lang="es">Todas las entradas</span><span lang="en">All posts</span></a></h3>
+    <p class="meta"><span lang="es">Ornstein-Uhlenbeck, Metropolis, el reflejo inflamatorio y por qué el corazón no es un metrónomo.</span><span lang="en">Ornstein-Uhlenbeck, Metropolis, the inflammatory reflex and why the heart is not a metronome.</span></p>
+   </div>
+  </div>
+  <div class="cta" style="justify-content:flex-start;margin-top:32px">
+   <a class="btn solid" href="https://driftdiffusion.com"><span lang="es">Leer el blog</span><span lang="en">Read the blog</span></a>
+   <a class="btn" href="https://driftdiffusion.com/index.xml"><span lang="es">Suscribirse por RSS</span><span lang="en">Subscribe via RSS</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="s w" id="divulgacion">
+ <h2><span class="n">4</span><span lang="es">Divulgación</span><span lang="en">Outreach</span></h2>
+ <p class="lead"><span lang="es">Explicaciones visuales sobre el corazón, el cerebro y la variabilidad de la frecuencia cardíaca: de la intuición a la ecuación, sin saltarse pasos.</span><span lang="en">Visual explainers on the heart, the brain and heart rate variability: from intuition to equation, without skipping steps.</span></p>
+ <div class="chan">
+  <!-- PENDIENTE: reemplazar por el enlace del canal de YouTube cuando exista -->
+  <div class="soon"><b>YouTube</b><span lang="es">Videos explicativos animados. Próximamente.</span><span lang="en">Animated explainers. Coming soon.</span></div>
+  <!-- PENDIENTE: reemplazar por el enlace de la cuenta de Instagram cuando exista -->
+  <div class="soon"><b>Instagram</b><span lang="es">Ideas cortas sobre HRV y fisiología. Próximamente.</span><span lang="en">Short ideas on HRV and physiology. Coming soon.</span></div>
+  <a href="https://driftdiffusion.com"><b>Drift &amp; Diffusion</b><span lang="es">Las versiones largas, con código.</span><span lang="en">The long versions, with code.</span></a>
+  <a href="https://github.com/matcasti"><b>GitHub</b><span>@matcasti</span></a>
+ </div>
+</section>
+
+<section class="s w" id="cursos">
+ <h2><span class="n">5</span><span lang="es">Cursos</span><span lang="en">Courses</span></h2>
+ <p class="lead"><span lang="es">Formación práctica para profesionales de la salud y el ejercicio, con datos reales y criterio científico.</span><span lang="en">Hands-on training for health and exercise professionals, with real data and scientific judgement. Taught in Spanish.</span></p>
+ <article class="course">
+  <div>
+   <h3><span lang="es">HRV para profesionales: qué mide de verdad y cómo no equivocarse al interpretarla</span><span lang="en">HRV for professionals: what it really measures and how not to misread it</span></h3>
+   <p lang="es">La variabilidad de la frecuencia cardíaca está en relojes, bandas y aplicaciones, y cada vez más pacientes y deportistas llegan con sus datos. Muchas interpretaciones comunes no resisten la evidencia: un índice que “mide el estrés simpático”, un LF/HF que “muestra el balance autonómico”, un registro tomado de cualquier forma. En este taller en vivo aprendes a registrar, analizar e interpretar la HRV con criterio científico.</p>
+   <p lang="en">Heart rate variability is in watches, chest straps and apps, and more patients and athletes arrive with their own data. Many common readings don't hold up: an index that “measures sympathetic stress”, an LF/HF that “shows autonomic balance”, a recording taken any old way. In this live workshop you learn to record, analyse and interpret HRV with scientific judgement.</p>
+   <ol class="weeks" id="weeks"></ol>
+  </div>
+  <div class="side">
+   <p class="price">89 <small>USD</small></p>
+   <p style="color:var(--mute);margin:0 0 18px"><span lang="es">Preventa, cupos limitados</span><span lang="en">Pre-sale, limited places</span></p>
+   <dl class="facts">
+    <dt><span lang="es">Formato</span><span lang="en">Format</span></dt><dd><span lang="es">4 sesiones en vivo de 90 minutos por videollamada, más preguntas</span><span lang="en">4 live 90-minute video sessions, plus Q&amp;A</span></dd>
+    <dt><span lang="es">Horario</span><span lang="en">Time</span></dt><dd><span lang="es">Jueves, 19:30 hora de Chile</span><span lang="en">Thursdays, 19:30 Chile time</span></dd>
+    <dt><span lang="es">Incluye</span><span lang="en">Includes</span></dt><dd><span lang="es">Grabaciones, diapositivas, guía de protocolos, datos RR de práctica, lecturas clave y constancia de participación</span><span lang="en">Recordings, slides, protocol guide, practice RR data, key readings and certificate of participation</span></dd>
+    <dt><span lang="es">Para</span><span lang="en">For</span></dt><dd><span lang="es">Kinesiólogos, médicos, preparadores físicos, psicólogos y otros profesionales. No necesitas programar.</span><span lang="en">Physiotherapists, physicians, coaches, psychologists and other professionals. No programming needed.</span></dd>
+   </dl>
+   <!-- PENDIENTE: cambiar href="#contacto" por el enlace de pago de Flow cuando abra la preventa -->
+   <a class="btn solid" href="#contacto" id="reserve"><span lang="es">Reservar cupo</span><span lang="en">Reserve a place</span></a>
+   <p class="fine"><span lang="es">El enlace de pago se publica al abrir la preventa. Mientras tanto, escríbeme para reservar.</span><span lang="en">The payment link goes up when the pre-sale opens. Until then, email me to reserve.</span><br><span lang="es">El taller es formativo y no reemplaza la evaluación clínica de cada paciente.</span><span lang="en">The workshop is educational and does not replace individual clinical assessment.</span></p>
+  </div>
+ </article>
+</section>
+
+<section class="s w" id="contacto">
+ <h2><span class="n">6</span><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+ <p class="lead"><span lang="es">Para colaboraciones, charlas, consultas sobre los cursos o el software.</span><span lang="en">For collaborations, talks, or questions about the courses or software.</span></p>
+ <dl class="contact">
+  <div><dt><span lang="es">Correo</span><span lang="en">Email</span></dt><dd><a href="mailto:matias.castillo@umag.cl">matias.castillo@umag.cl</a></dd></div>
+  <div><dt>ORCID</dt><dd><a href="https://orcid.org/0000-0001-7291-247X">0000-0001-7291-247X</a></dd></div>
+  <div><dt>Google Scholar</dt><dd><a href="https://scholar.google.com/citations?user=s4mqZ9AAAAAJ">scholar.google.com</a></dd></div>
+  <div><dt>ResearchGate</dt><dd><a href="https://www.researchgate.net/profile/Matias-Castillo-Aguilar">researchgate.net</a></dd></div>
+  <div><dt>GitHub</dt><dd><a href="https://github.com/matcasti">github.com/matcasti</a></dd></div>
+  <div><dt><span lang="es">Grupo de investigación</span><span lang="en">Research group</span></dt><dd><a href="https://github.com/nim-ach">NIM-ACh</a>, <span lang="es">Neurofisiología Integrativa y Molecular Austral de Chile</span><span lang="en">Chilean Austral Integrative and Molecular Neurophysiology</span></dd></div>
+  <div><dt><span lang="es">Dirección</span><span lang="en">Address</span></dt><dd><span lang="es">Escuela de Medicina, Universidad de Magallanes, Avenida Bulnes 01855, Punta Arenas, Chile</span><span lang="en">School of Medicine, Universidad de Magallanes, Avenida Bulnes 01855, Punta Arenas, Chile</span></dd></div>
+ </dl>
+</section>
+</main>
+
+<footer>
+ <div class="w"><span lang="es">Matías Castillo-Aguilar, Punta Arenas. Compuesto en STIX Two, la letra de las revistas científicas.</span><span lang="en">Matías Castillo-Aguilar, Punta Arenas. Set in STIX Two, the typeface of scientific journals.</span></div>
+</footer>
+
+<script>
+{
+const ME=/Castillo[\s‐-]Aguilar M/;
+const P=[
+// [year, authors, title, journal, doi, type]  type: a=article, p=preprint
+[2026,"Castillo-Aguilar M, Beelders N, Núñez-Espinosa C","SPARK: Physiology-informed inference of latent cardiac autonomic dynamics from RR intervals","Preprint","10.64898/2026.11.06.764976","p"],
+[2026,"Castillo-Aguilar M, Mabe-Castro D, Núñez-Espinosa C","A Systems Theory of Cardiac-Autonomic Trajectories and Equilibria","Preprint","10.64898/2026.11.02.763675","p"],
+[2026,"Castillo-Aguilar M, Mabe-Castro D, Viscor G, Núñez-Espinosa C","CardioTrace: An Open-Source Browser-Based Platform for Real-Time RR Interval Acquisition and Event Annotation in Public Health and Environmental Heart Rate Variability Research","Preprints.org","10.20944/preprints202611.0015.v1","p"],
+[2026,"Medina-Ortiz D, Castillo-Aguilar M, Mabe-Castro D, Mabe-Castro M, Núñez C","Integrated heart rate variability and physiological profiling reveals autonomic phenotypes in older adults from a high-southern-latitude population","Preprint","10.64898/2026.03.27.714667","p"],
+[2026,"Castillo-Aguilar M, Sarmiento Varón L, Pérez C, Uribe-Paredes R, Navarrete MA, Núñez-Espinosa C","The Immune-Autonomic Interface in Aging: Baseline Immune Profile Shapes Cardiac Autonomic Response to Exercise","Aging Cell","10.1111/acel.70428","a"],
+[2026,"Castillo-Aguilar M, Viscor G, Sarmiento L, Sepúlveda J, Navarrete M, Núñez-Espinosa C","Immune-derived cardiac autonomic signatures: predicting autonomic responses to exercise from B-cell phenotypes","Frontiers in Neuroscience","10.3389/fnins.2025.1702281","a"],
+[2026,"Sepúlveda-Figueroa P, Castillo-Aguilar M, Sepúlveda-Lara A, Sandoval C, Saavedra C, Núñez-Espinosa C","From brain to heart: cognitive performance shapes exercise-induced cardiac autonomic trajectories in older adults","Frontiers in Medicine","10.3389/fmed.2026.1761743","a"],
+[2026,"Mabe-Castro D, Méndez-Muñoz R, Sanhueza P, Castillo-Aguilar M, Viscor G, Zamuner A, Núñez-Espinosa C","Wearable-derived heart rate variability responses to a mind-body exercise intervention in older people from high southern latitudes (Chilean Patagonia, ~53°S)","Frontiers in Physiology","10.3389/fphys.2026.1794752","a"],
+[2026,"Mabe-Castro D, Mabe-Castro M, Sarmiento Varón L, Navarrete MA, Castillo-Aguilar M, Núñez-Espinosa C","CD21+CD11c+ B cells predicting handgrip strength decline in older adults","Frontiers in Aging","10.3389/fragi.2026.1844391","a"],
+[2026,"Baeza D, Huirimilla-Casanova L, Estrada C, Buccella S, Castillo-Aguilar M, Núñez-Espinosa C","Sensory processing sensitivity, anxiety, and short-term heart rate variability in older adults living at high southern latitudes: a brief report","Frontiers in Psychiatry","10.3389/fpsyt.2025.1736196","a"],
+[2026,"Lühr-Henríquez J, Castillo-Aguilar M, Jurado-Barba R, Velásquez Muñoz C, Núñez-Espinosa C","Chronological age is differentially associated with cognitive performance according to climacteric stage: evidence from a Bayesian multivariate analysis in Chilean women","Frontiers in Psychology","10.3389/fpsyg.2026.1823236","a"],
+[2026,"Velásquez-Castro LA, Castillo-Aguilar M, Paredes-Águila JA, Núñez-Espinosa C","Heart rate variability, psychological variables, and executive performance in teachers: an exploratory cross-sectional study","Frontiers in Education","10.3389/feduc.2026.1788944","a"],
+[2026,"Méndez Muñoz R, Fuentes Contreras M, Castillo-Aguilar M, Valdés-Badilla P, Hernandez-Martinez J, Niño Méndez OA, Núñez-Espinosa C","Brief mind–body exercise in high-latitude aging: reduced sedentarism and domain-specific cognitive/social benefits","Frontiers in Public Health","10.3389/fpubh.2025.1725846","a"],
+[2026,"Herrera R, Mabe-Castro M, Castillo-Aguilar M, Mabe-Castro D, Villalobos E, Estrada-Goic C, Bucella-Sifontes S, Núñez-Espinosa C","Exploring seasonal sensitivity: Perceived stress and physical performance among older people in high southern latitudes","MedUNAB","10.29375/01237047.5365","a"],
+[2026,"Navarro M, Borquez J, Aravena P, Díaz C, Ríos A, Castillo-Aguilar M, Núñez-Espinosa CA","Relación entre composición corporal, ansiedad y modulación autonómica cardíaca en deportistas de combate de alta latitud: análisis por sexo","Revista Andaluza de Medicina del Deporte","10.33155/ramd.v19i2.1243","a"],
+[2026,"Yañez-Yañez RA, Castillo-Aguilar VJ, Parra-Rizo MA, Cigarroa-Cuevas I, Castillo-Aguilar MA, McArdle-Draguicevic NF","Actitudes frente a las personas mayores en personal de centros de cuidados prolongados","Revista Ciencia y Cuidado","10.22463/17949831.5953","a"],
+[2025,"Castillo-Aguilar M, Mabe-Castro D, Medina D, Núñez-Espinosa C","Enhancing cardiovascular monitoring: a non-linear model for characterizing RR interval fluctuations in exercise and recovery","Scientific Reports","10.1038/s41598-025-93654-6","a"],
+[2025,"Castillo-Aguilar M, Mabe-Castro D, Mabe-Castro M, Teixeira Mendes T, Concha-Cisternas Y, Guzmán-Muñoz E, Núñez-Espinosa C","The winter is coming: seasonal variations in BDNF levels among older adults in a high-latitude region — a preliminary study","Frontiers in Psychiatry","10.3389/fpsyt.2025.1692566","a"],
+[2025,"Mabe-Castro D, Mancilla Pardo P, Munzenmayer Morata M, Cornejo Soto AA, Castillo-Aguilar M, Mabe-Castro M, Basualto-Alarcón C, Núñez-Espinosa C","Chronic Pain in University Students: Biopsychosocial Factors and their Functional Impact","Revista de Investigación e Innovación en Ciencias de la Salud","10.46634/riics.465","a"],
+[2024,"Mabe-Castro D, Castillo-Aguilar M, Mabe-Castro M, Méndez Muñoz R, Basualto-Alarcón C, Núñez-Espinosa CA","Associations between physical fitness, body composition, and heart rate variability during exercise in older people: exploring mediating factors","PeerJ","10.7717/peerj.18061","a"],
+[2024,"Mabe-Castro D, Tobar Gomez K, Castillo-Aguilar M, Jannas-Vela S, Guzmán-Muñoz E, Valdés-Badilla P, Núñez-Espinosa C","Frailty, Seasonal Sensitivity and Health-related Quality of Life in Older People Living in High Southern Latitudes: a Bayesian Analysis","Canadian Geriatrics Journal","10.5770/cgj.27.719","a"],
+[2024,"Andrade Oyarzun M, Valdés Carrion R, Castillo-Aguilar M, Núñez-Espinosa CA","Análisis antropométrico y composición corporal en jugadoras de rugby seven que entrenan en latitudes altas del sur: descripción y comparación según la posición en el campo (backs vs. forwards)","Journal of Movement & Health","10.5027/jmh-vol21-issue2(2024)art219","a"],
+[2023,"Castillo-Aguilar M, Mabe Castro M, Mabe Castro D, Valdés-Badilla P, Herrera-Valenzuela T, Guzmán-Muñoz E, Lang M, Niño Méndez O, Núñez-Espinosa C","Validity and Reliability of Short-Term Heart Rate Variability Parameters in Older People in Response to Physical Exercise","International Journal of Environmental Research and Public Health","10.3390/ijerph20054456","a"],
+[2023,"Castillo-Aguilar M, Mabe-Castro D, Mabe-Castro M, Oyarzo V, Harris King K, Valdés-Badilla P, Delgado-Floody P, González-Puelma J, Núñez-Espinosa CA","Cardiac autonomic regulation in response to functional power threshold testing in elite cyclists","Revista Andaluza de Medicina del Deporte","10.33155/j.ramd.2023.03.002","a"],
+[2022,"Castillo-Aguilar M, Retamal Matus HF, Santa Cruz R, Tinoco Martins YA, Niño Méndez OA, Núñez-Espinosa CA","Relationship of cardiorespiratory control and vascular compliance in competitive young athletes","Revista Andaluza de Medicina del Deporte","10.33155/j.ramd.2022.06.001","a"],
+[2022,"Alvarado-Aravena C, Arriaza K, Castillo-Aguilar M, Flores K, Dagnino-Subiabre A, Estrada-Goic C, Núñez-Espinosa C","Effect of Confinement on Anxiety Symptoms and Sleep Quality during the COVID-19 Pandemic","Behavioral Sciences","10.3390/bs12100398","a"],
+[2022,"Castillo Aguilar MA, Castillo Aguilar VJ, Alvarado Aravena CC, Yáñez-Yáñez R, Leitón-Espinoza ZE, Cigarroa I","Características clínicas, comorbilidad y variables de laboratorio asociadas a la hospitalización y mortalidad de personas mayores con Covid-19: una revisión sistemática","Salud Uninorte","10.14482/sun.38.3.616.24","a"],
+[2022,"Barria Aburto P, Barria Ruiz V, Castillo Aguilar M, Aguilar Cárdenas R, Andrade Gallardo A, Núñez-Espinosa C","Caracterización funcional de pacientes con parálisis cerebral que viven en la región de Magallanes y la Antártica Chilena","Andes Pediatrica","10.32641/andespediatr.v93i3.3636","a"],
+[2020,"Alvarado-Aravena C, Castillo-Aguilar M, Retamal-Matus HF, Estrada-Goic C, Núñez-Espinosa C","Asociación entre el índice de masa corporal y la regulación del sistema cardiovascular en estudiantes de medicina. Un estudio piloto","Archivos de Medicina (Manizales)","10.30554/archmed.21.2.4005.2021","a"]
+];
+const WEEKS=[
+ ["4 mar","Fisiología y límites de la HRV: control vagal y simpático, qué mide cada índice y el mito del balance simpato-vagal (LF/HF).","Physiology and limits of HRV: vagal and sympathetic control, what each index measures, and the myth of sympathovagal balance (LF/HF)."],
+ ["11 mar","Registro y calidad de datos: banda de pecho frente a ECG, duración, respiración, protocolos y limpieza de artefactos.","Recording and data quality: chest strap versus ECG, duration, breathing, protocols and artefact cleaning."],
+ ["18 mar","Análisis en el tiempo, la frecuencia y no lineal; dinámica durante el ejercicio y la recuperación, con HRV Studio.","Time-domain, frequency-domain and non-linear analysis; dynamics during exercise and recovery, using HRV Studio."],
+ ["25 mar","Interpretación y aplicación: personas mayores, rehabilitación, carga de entrenamiento y estrés. Caso final.","Interpretation and application: older adults, rehabilitation, training load and stress. Final case."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const root=document.documentElement;
+let L="es";
+try{L=localStorage.getItem("mca-lang")||((navigator.language||"es").startsWith("es")?"es":"en")}catch(e){}
+
+document.getElementById("weeks").innerHTML=WEEKS.map((w,i)=>`<li><span class="wk"><span lang="es">Semana ${i+1}</span><span lang="en">Week ${i+1}</span><span class="dt">${esc(w[0])} 2027</span></span><span><span lang="es">${esc(w[1])}</span><span lang="en">${esc(w[2])}</span></span></li>`).join("");
+
+const q=document.getElementById("q"),first=document.getElementById("first"),pre=document.getElementById("pre"),bib=document.getElementById("bib"),cnt=document.getElementById("cnt");
+function hl(a){return a.split(", ").map(x=>ME.test(x)?`<span class="me">${esc(x)}</span>`:esc(x)).join(", ")}
+function renderBib(){
+ const t=q.value.trim().toLowerCase();
+ const rows=P.map((p,i)=>({p,k:P.length-i})).filter(({p})=>
+  (pre.checked||p[5]!=="p")&&(!first.checked||ME.test(p[1].split(", ")[0]))&&
+  (!t||(p[1]+" "+p[2]+" "+p[3]+" "+p[0]).toLowerCase().includes(t)));
+ const art=rows.filter(r=>r.p[5]==="a").length,prp=rows.length-art;
+ cnt.textContent=L==="es"?`${art} artículos${prp?`, ${prp} preprints`:""}`:`${art} articles${prp?`, ${prp} preprints`:""}`;
+ if(!rows.length){bib.innerHTML=`<p class="empty">${L==="es"?"Ninguna publicación coincide. Prueba con otra palabra o quita un filtro.":"No publication matches. Try another word or clear a filter."}</p>`;return}
+ let out="",y=null;
+ for(const {p,k} of rows){
+  if(p[0]!==y){if(y!==null)out+="</ol>";y=p[0];out+=`<div class="yr">${y}</div><ol class="bib">`}
+  out+=`<li><span class="k">[${k}]</span><span>${hl(p[1])} <span class="t">${esc(p[2])}.</span> <span class="j">${esc(p[3])}</span>${p[5]==="p"?` <span class="tag">preprint</span>`:""}<br><a class="doi" href="https://doi.org/${encodeURI(p[4])}">doi:${esc(p[4])}</a></span></li>`;
+ }
+ bib.innerHTML=out+"</ol>";
+}
+q.addEventListener("input",renderBib);first.addEventListener("change",renderBib);pre.addEventListener("change",renderBib);
+
+function setLang(l){
+ L=l;root.dataset.l=l;root.lang=l;
+ q.placeholder=l==="es"?"Buscar por título, revista o coautor":"Search by title, journal or co-author";
+ q.setAttribute("aria-label",l==="es"?"Buscar publicaciones":"Search publications");
+ try{localStorage.setItem("mca-lang",l)}catch(e){}
+ renderBib();drawTrace();
+}
+document.getElementById("lang").addEventListener("click",()=>setLang(L==="es"?"en":"es"));
+
+/* RR tachogram: Ornstein-Uhlenbeck around a moving mean, with respiratory sinus arrhythmia */
+let seed=20261213;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const N=620,R1=170,E1=390;
+const RR=[];let x=0,ph=0;
+for(let i=0;i<N;i++){
+ let mu,amp,s;
+ if(i<R1){mu=905;amp=46;s=9}
+ else if(i<E1){const f=(i-R1)/(E1-R1);mu=905-455*(1-Math.exp(-f*5.5));amp=46*Math.exp(-f*6)+4;s=9-5*Math.min(1,f*3)}
+ else{const f=(i-E1)/(N-E1);mu=450+390*(1-Math.exp(-f*4.2));amp=4+34*(1-Math.exp(-f*3));s=4+4*f}
+ x+=-0.12*x+s*0.6*gauss();ph+=2*Math.PI/(4.2+rnd()*0.8);
+ RR.push(mu+amp*Math.sin(ph)+x);
+}
+const svg=document.getElementById("trace");
+const NS="http://www.w3.org/2000/svg";
+let geom=null,drawn=false;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawTrace(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const padL=W<520?34:44,padB=26,padT=28;
+ const lo=380,hi=1000;
+ const X=i=>padL+(W-padL-4)*i/(N-1),Y=v=>padT+(H-padT-padB)*(1-(v-lo)/(hi-lo));
+ geom={X,Y,padL,W,H};
+ const es=L==="es";
+ const phases=[[0,R1,es?"reposo":"rest"],[R1,E1,es?"ejercicio":"exercise"],[E1,N-1,es?"recuperación":"recovery"]];
+ let s="";
+ s+=`<rect class="ph" x="${X(R1)}" y="${padT-24}" width="${X(E1)-X(R1)}" height="${H-padB-padT+24}"/>`;
+ for(const v of [500,700,900]){s+=`<line class="ax" x1="${padL}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke-dasharray="2 4"/><text x="${padL-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`}
+ s+=`<line class="ax" x1="${padL}" x2="${W}" y1="${H-padB}" y2="${H-padB}"/>`;
+ s+=`<text x="${padL-6}" y="${padT-10}" text-anchor="end">ms</text>`;
+ s+=`<text x="${W}" y="${H-6}" text-anchor="end">${es?"latido":"beat"} →</text>`;
+ for(const [a,b,lab] of phases)s+=`<text class="pl" x="${X(a)+8}" y="${padT-8}">${lab}</text>`;
+ const d=RR.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+ s+=`<path class="ln" id="ln" d="${d}"/>`;
+ s+=`<line class="cur" id="cur" y1="${padT-24}" y2="${H-padB}"/><circle class="dot" id="dot" r="3.5"/><text class="read" id="read" y="${H-padB-8}"></text>`;
+ svg.innerHTML=s;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ if(!drawn&&!reduce){
+  const ln=document.getElementById("ln"),len=ln.getTotalLength();
+  ln.style.strokeDasharray=len;ln.style.strokeDashoffset=len;
+  ln.getBoundingClientRect();
+  ln.style.transition="stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)";
+  ln.style.strokeDashoffset=0;
+ }
+ drawn=true;
+}
+function point(ev){
+ if(!geom)return;
+ const r=svg.getBoundingClientRect(),px=ev.clientX-r.left;
+ const i=Math.max(0,Math.min(N-1,Math.round((px-geom.padL)/(geom.W-geom.padL-4)*(N-1))));
+ const cx=geom.X(i),cy=geom.Y(RR[i]);
+ const cur=document.getElementById("cur"),dot=document.getElementById("dot"),rd=document.getElementById("read");
+ cur.setAttribute("x1",cx);cur.setAttribute("x2",cx);cur.style.opacity=.35;
+ dot.setAttribute("cx",cx);dot.setAttribute("cy",cy);dot.style.opacity=1;
+ const bpm=Math.round(60000/RR[i]);
+ rd.textContent=`RR ${Math.round(RR[i])} ms, ${bpm} ${L==="es"?"lpm":"bpm"}`;
+ const right=cx>geom.W-170;rd.setAttribute("x",right?cx-8:cx+8);rd.setAttribute("text-anchor",right?"end":"start");rd.style.opacity=1;
+}
+function leave(){for(const id of ["cur","dot","read"]){const e=document.getElementById(id);if(e)e.style.opacity=0}}
+svg.addEventListener("pointermove",point);svg.addEventListener("pointerdown",point);svg.addEventListener("pointerleave",leave);
+const ro=new ResizeObserver(()=>drawTrace());ro.observe(svg);
+setLang(L);
+}
+</script>
+</body>
+</html>
