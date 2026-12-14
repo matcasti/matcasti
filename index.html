@@ -559,7 +559,7 @@ function renderBib(){
  let out="",y=null;
  for(const {p,k} of rows){
   if(p[0]!==y){if(y!==null)out+="</ol>";y=p[0];out+=`<div class="yr">${y}</div><ol class="bib">`}
-  out+=`<li><span class="n">${k}</span><span><a class="t" href="https://doi.org/${encodeURI(p[4])}">${esc(p[2])}</a><span class="meta">${hl(p[1])}. <span class="j">${esc(p[3])}</span>${p[5]==="p"?`<span class="tag">preprint</span>`:""}. doi:${esc(p[4])}</span></span></li>`;
+  out+=`<li><span class="n">${k}</span><span><a class="t" href="https://doi.org/${encodeURI(p[4])}">${esc(p[2])}</a><span class="meta">${hl(p[1])}. <span class="j">${esc(p[3])}</span>${p[5]==="p"&&p[3]!=="Preprint"?`<span class="tag">preprint</span>`:""}. doi:${esc(p[4])}</span></span></li>`;
  }
  bib.innerHTML=out+"</ol>";
 }
