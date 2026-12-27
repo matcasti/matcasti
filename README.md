@@ -23,7 +23,7 @@ I study the heart as a stochastic system: state-space models, stochastic differe
 
 ## Earlier R packages
 
-[`writR`](https://github.com/matcasti/writR) (manuscript-ready statistics with assumption checks) · [`dtPipe`](https://github.com/matcasti/dtPipe) (pipe-able `data.table` helpers) · [`rlockdown`](https://matcasti.github.io/rlockdown/) (password-protect standalone HTML files) · [`prices`](https://matcasti.github.io/prices/) (service price estimation) · [`labinstrumentos`](https://seremictci.github.io/labinstrumentos) · [`youngSwimmers`](https://github.com/nim-ach/youngSwimmers)
+[`writR`](https://github.com/matcasti/writR) (manuscript-ready statistics with assumption checks) · [`rlockdown`](https://matcasti.github.io/rlockdown/) (password-protect standalone HTML files) · [`kinemov`](https://matcasti.github.io/kinemov/) (joint angles and stick figures from video coordinates) · [`prices`](https://matcasti.github.io/prices/) (price lists, plans and balance for services, in Spanish) · [`labinstrumentos`](https://seremictci.github.io/labinstrumentos) · [`youngSwimmers`](https://github.com/nim-ach/youngSwimmers)
 
 ## Contact
 
