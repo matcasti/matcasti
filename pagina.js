@@ -232,6 +232,7 @@ if('IntersectionObserver' in window){
 /* start */
 $('#lang').addEventListener('click',function(){setLang(L==='es'?'en':'es',true)});
 var pref=null;try{pref=localStorage.getItem('mca-lang')}catch(e){}
+var ask=/[?&]lang=(es|en)\b/.exec(location.search);if(ask)pref=ask[1];
 size();setLang(pref==='en'||pref==='es'?pref:'es');ou();show();
 if(!still&&!d.hidden)setTimeout(function(){if(pos===60&&!run&&goal===null)play()},900);
 }());

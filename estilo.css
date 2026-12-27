@@ -212,6 +212,9 @@ section.hot{background:var(--coral)}
 .prof{display:flex;flex-wrap:wrap;margin:0 -12px 28px}
 .prof a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600}
 address{font-style:normal;color:var(--rose)}
+.foot{padding:26px 0 30px;border-top:1px solid rgba(255,255,255,.35)}
+.foot p{color:var(--rose)}
+.foot .prof{margin:6px -12px 0}
 
 .more{justify-content:center;margin-top:28px}
 .more .btn{background:#fff}.more .btn:hover{background:var(--wine);border-color:var(--wine);color:#fff}
